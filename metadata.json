@@ -1,0 +1,6 @@
+{
+  "name": "PhysioConnect",
+  "description": "Physiotherapy home-care marketplace connecting patients with verified physiotherapists for home visits, customized quotations, and private medical document sharing.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  @media (hover: hover) {
+    button.group:not(:disabled):hover {
+      box-shadow: 0 12px 24px -12px rgb(15 23 42 / 0.2);
+      transform: translateY(-2px);
+    }
+
+    :is(button, a).bg-teal-700:not(:disabled):hover {
+      background-color: #115e59;
+      box-shadow: 0 8px 18px -6px rgb(15 118 110 / 0.45);
+      transform: translateY(-1px);
+    }
+
+    :is(button, a).bg-slate-900:not(:disabled):hover {
+      background-color: #1e293b;
+      box-shadow: 0 8px 18px -6px rgb(15 23 42 / 0.35);
+      transform: translateY(-1px);
+    }
+
+    :is(button, a).bg-amber-700:not(:disabled):hover {
+      background-color: #92400e;
+      box-shadow: 0 8px 18px -6px rgb(180 83 9 / 0.35);
+      transform: translateY(-1px);
+    }
+
+    :is(button, a).bg-slate-100:not(:disabled):hover {
+      background-color: #e2e8f0;
+      box-shadow: 0 2px 6px -2px rgb(15 23 42 / 0.12);
+    }
+
+    :is(button, a).bg-slate-50:not(:disabled):hover {
+      background-color: #f1f5f9;
+    }
+
+    :is(button, a).bg-white:not(.shadow-xs):not(:disabled):hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 6px -2px rgb(15 23 42 / 0.12);
+    }
+
+    :is(button, a).bg-rose-50:not(:disabled):hover {
+      background-color: #ffe4e6;
+    }
+
+    :is(button, a).bg-teal-50:not(:disabled):hover {
+      background-color: #ccfbf1;
+    }
+
+    button.underline:not(:disabled):hover {
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  :is(button, a).bg-teal-700:not(:disabled),
+  :is(button, a).bg-slate-900:not(:disabled),
+  :is(button, a).bg-amber-700:not(:disabled) {
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+  }
+
+  button.group:not(:disabled):active {
+    box-shadow: none;
+    transform: translateY(0) scale(0.995);
+  }
+
+  :is(button, a).bg-teal-700:not(:disabled):active {
+    background-color: #134e4a;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.15);
+    transform: translateY(1px) scale(0.98);
+  }
+
+  :is(button, a).bg-slate-900:not(:disabled):active {
+    background-color: #020617;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.15);
+    transform: translateY(1px) scale(0.98);
+  }
+
+  :is(button, a).bg-amber-700:not(:disabled):active {
+    background-color: #78350f;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.15);
+    transform: translateY(1px) scale(0.98);
+  }
+
+  :is(button, a).bg-slate-100:not(:disabled):active {
+    background-color: #cbd5e1;
+    box-shadow: inset 0 1px 3px rgb(15 23 42 / 0.12);
+    transform: translateY(1px) scale(0.98);
+  }
+
+  :is(button, a).bg-white:not(.shadow-xs):not(:disabled):active {
+    background-color: #f1f5f9;
+    box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.1);
+    transform: translateY(1px) scale(0.98);
+  }
+
+  :is(button, a).bg-rose-50:not(:disabled):active,
+  :is(button, a).bg-teal-50:not(:disabled):active,
+  :is(button, a).bg-slate-50:not(:disabled):active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  button:not([class*="bg-"]):not(:disabled):active {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+}
+

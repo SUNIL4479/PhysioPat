@@ -1,0 +1,22 @@
+services:
+  physioconnect:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      JWT_SECRET: "${JWT_SECRET}"
+      ADMIN_BOOTSTRAP_PASSCODE: "${ADMIN_BOOTSTRAP_PASSCODE}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMS_WEBHOOK_URL: "${SMS_WEBHOOK_URL:-}"
+    volumes:
+      - physioconnect_data:/app/data
+      - physioconnect_storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  physioconnect_data:
+  physioconnect_storage:
